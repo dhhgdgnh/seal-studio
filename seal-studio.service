@@ -1,0 +1,16 @@
+[Unit]
+Description=Seal Studio PDF Web App
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/seal-studio
+ExecStart=/opt/seal-studio/.venv/bin/gunicorn --bind 0.0.0.0:8080 --workers 2 --threads 2 --timeout 180 app:app
+Restart=always
+RestartSec=5
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

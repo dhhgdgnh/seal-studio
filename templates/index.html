@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>印合 · PDF 骑缝章工作台</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><a class="brand" href="/">印<span>合</span><small>SEAL STUDIO</small></a><span class="local"><i></i> 文件仅在本服务器处理</span></header>
+<main>
+<section class="intro"><div class="eyebrow">PDF DOCUMENT TOOLS / 01</div><h1>让每一页，<br>紧密相连<span>。</span></h1><p>上传文档与印章，自动等分、精准盖章。<br>把繁琐的逐页操作，交给印合。</p><div class="features"><span>自动按页等分</span><span>支持透明印章</span><span>即用即下载</span></div></section>
+<section class="workspace">
+<form id="form" class="controls">
+<div class="section-title"><span>01</span><h2>准备文件</h2></div>
+<label class="upload" id="pdf-zone"><input required type="file" name="pdf" accept="application/pdf,.pdf"><span class="file-icon">PDF</span><strong id="pdf-name">选择或拖入 PDF 文档</strong><small>最大 50 MB · 最多 300 页</small></label>
+<label class="upload seal-upload" id="seal-zone"><input required type="file" name="seal" accept="image/png,image/jpeg,image/webp"><span class="seal-icon">印</span><div><strong id="seal-name">上传印章图片</strong><small>PNG / JPG / WebP · 最大 5 MB</small></div><img id="seal-thumb" alt="印章缩略图" hidden></label>
+<div class="section-title second"><span>02</span><h2>调整盖章</h2></div>
+<div class="field"><label for="side">盖章边缘</label><select id="side" name="side"><option value="right">页面右侧</option><option value="left">页面左侧</option></select></div>
+<div class="field"><label for="width">完整印章宽度 <small>mm</small></label><input id="width" name="width" type="number" min="10" max="100" value="40" required></div>
+<div class="range-field"><label for="position">垂直位置 <output id="position-value">50%</output></label><input id="position" name="position" type="range" min="0" max="100" value="50"><div class="range-label"><span>顶部</span><span>居中</span><span>底部</span></div></div>
+<div class="range-field"><label for="opacity">印章透明度 <output id="opacity-value">100%</output></label><input id="opacity" name="opacity" type="range" min="10" max="100" value="100"></div>
+<label class="check"><input type="checkbox" name="remove_white" checked><span>自动去除图片白底</span></label>
+<div class="hint">印章从左到右按文档页数等分，每页盖一份。宽度为拼合后的完整印章尺寸。</div>
+<button class="primary" id="download" type="submit">生成并下载 PDF <span>↓</span></button>
+<p class="privacy">处理结束即释放文件，不建立文件历史记录。</p>
+</form>
+<section class="preview"><div class="preview-bar"><div><i></i> 效果预览</div><button type="button" id="preview-button">刷新预览 ↻</button></div><div class="canvas" id="canvas"><div class="empty" id="empty"><div class="paper"><span></span><span></span><span></span><b>印</b></div><h3>你的文档，即将在这里呈现</h3><p>添加 PDF 和印章图片后，点击刷新预览</p></div><img id="preview-image" alt="盖章后的 PDF 页面预览" hidden></div><div class="preview-footer"><label>第 <input id="page" type="number" min="1" value="1" aria-label="预览页码"> / <span id="page-count">—</span> 页</label><span>导出保留原文档内容</span></div><p id="status" role="status" aria-live="polite">准备好文件，开始制作你的第一份骑缝章文档。</p></section>
+</section>
+<footer><span>印合 / SEAL STUDIO</span><span>仅用于你有权使用的文档与印章 · 图像盖章不等同于数字签名</span></footer>
+</main><script src="/static/app.js"></script></body></html>

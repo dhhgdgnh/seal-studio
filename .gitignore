@@ -1,0 +1,14 @@
+.deps/
+__pycache__/
+.venv/
+tmp/
+*.zip
+*.tar.gz
+.env
+.env.*
+!.env.example
+DEPLOYMENT.md
+.pytest_cache/
+*.py[cod]
+Thumbs.db
+.DS_Store

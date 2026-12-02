@@ -1,0 +1,11 @@
+services:
+  seal:
+    build: .
+    ports:
+      - "${PORT:-8080}:8080"
+    restart: unless-stopped
+    mem_limit: 1g
+    tmpfs:
+      - /tmp:size=64m
+    security_opt:
+      - no-new-privileges:true
